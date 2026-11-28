@@ -1,0 +1,49 @@
+/**
+ * ⚠️ THEME CONFIGURATION — Tailwind v4
+ * Add custom theme values INSIDE the @theme { } block below.
+ * Do NOT nest @media, @layer, or other at-rules inside @theme.
+ * Do NOT create a tailwind.config.js — all theming is done here.
+ * Keep all { } braces balanced.
+ */
+@theme {
+	/* Fonts */
+	--font-sans: 'Sora', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+	/* Basis */
+	--color-background: #060a13;
+	--color-foreground: #e7edf7;
+	--color-surface: #0c1322;
+	--color-surface-2: #121b2f;
+
+	/* Colors */
+	--color-primary: #ff3b4e;
+	--color-primary-foreground: #ffffff;
+
+	--color-secondary: #1a2540;
+	--color-secondary-foreground: #e7edf7;
+
+	--color-destructive: #ef4444;
+	--color-destructive-foreground: #ffffff;
+
+	--color-muted: #101828;
+	--color-muted-foreground: #8593ad;
+
+	--color-accent: #22d3ee;
+	--color-accent-foreground: #03141a;
+
+	--color-border: #1e2a44;
+	--color-input: #17223a;
+	--color-ring: #ff3b4e;
+
+	/* Dienste */
+	--color-fw: #ef4444;
+	--color-rd: #f59e0b;
+	--color-pol: #3b82f6;
+
+	/* Radius */
+	--radius-sm: 0.375rem;
+	--radius-md: 0.5rem;
+	--radius-lg: 0.75rem;
+	--radius-xl: 1rem;
+}

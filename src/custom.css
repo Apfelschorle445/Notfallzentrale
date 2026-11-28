@@ -1,0 +1,83 @@
+/**
+ * Custom keyframes for dispatch effects (Tailwind cannot define keyframe sequences).
+ */
+
+@keyframes route-dash {
+	to {
+		stroke-dashoffset: -24;
+	}
+}
+
+.route-flow {
+	stroke-dasharray: 6 6;
+	animation: route-dash 0.9s linear infinite;
+}
+
+@keyframes incident-pulse {
+	0% {
+		transform: scale(0.6);
+		opacity: 0.85;
+	}
+	100% {
+		transform: scale(2.4);
+		opacity: 0;
+	}
+}
+
+.incident-pulse {
+	animation: incident-pulse 1.8s ease-out infinite;
+}
+
+@keyframes alarm-flash {
+	0%,
+	100% {
+		box-shadow: 0 0 0 0 #ff3b4e00, 0 0 60px 0 #ff3b4e55;
+		border-color: #ff3b4e;
+	}
+	50% {
+		box-shadow: 0 0 0 6px #ff3b4e33, 0 0 120px 10px #ff3b4e88;
+		border-color: #ffffff;
+	}
+}
+
+.alarm-flash {
+	animation: alarm-flash 0.8s ease-in-out infinite;
+}
+
+@keyframes radar-sweep {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.radar-sweep {
+	animation: radar-sweep 6s linear infinite;
+}
+
+@keyframes fade-up {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.fade-up {
+	animation: fade-up 0.35s ease-out both;
+}
+
+@media print {
+	.no-print {
+		display: none !important;
+	}
+	.print-area {
+		color: #000 !important;
+		background: #fff !important;
+	}
+}
