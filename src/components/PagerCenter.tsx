@@ -34,14 +34,14 @@ export function PagerCenter() {
   // Neuer Pager-Alarm
   useEffect(() => {
     if (!latestPager || seen.current.has(latestPager.id) || latestPager.read_at) return;
-    if (Date.now() - new Date(latestPager.created_at).getTime() > 5 * 60 * 1000) return;
+    if (!latestPager.created_at || Date.now() - new Date(latestPager.created_at).getTime() > 5 * 60 * 1000) return;
     seen.current.add(latestPager.id);
     setQueue((q) => [...q, latestPager]);
     playPagerAlarm();
     if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
       try {
         const n = new Notification(latestPager.title, {
-          body: latestPager.body,
+          body: latestPager.body ?? undefined,
           tag: latestPager.id,
           requireInteraction: true
         });
@@ -94,7 +94,7 @@ export function PagerCenter() {
   // Neuer Einsatz
   useEffect(() => {
     if (!latestIncident || latestIncident.created_by === user?.id) return;
-    if (Date.now() - new Date(latestIncident.created_at).getTime() > 60000) return;
+    if (!latestIncident.created_at || Date.now() - new Date(latestIncident.created_at).getTime() > 60000) return;
     toast({ title: 'Neuer Einsatz', body: incidentLabel(latestIncident), tone: 'info' });
   }, [latestIncident, user?.id, toast]);
 

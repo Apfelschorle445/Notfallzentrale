@@ -80,7 +80,7 @@ export default function RadioLog() {
 
         <div data-ev-id="ev_90a01e037b" className="flex flex-col divide-y divide-white/[0.04]">
 						{list.map((l) => {
-            const meta = KIND_META[l.kind] ?? KIND_META.info;
+            const meta = KIND_META[l.kind ?? 'info'] ?? KIND_META.info;
             const who = profiles.find((p) => p.id === l.user_id);
             return (
               <div data-ev-id="ev_816d2dd5c3" key={l.id} className="fade-up flex flex-col gap-1 px-4 py-2.5 sm:flex-row sm:items-center sm:gap-4">

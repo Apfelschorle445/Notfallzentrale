@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Flame, HeartPulse, Shield, Siren } from 'lucide-react';
-import mapImage from '@/assets/uploads/city-map.png';
+import mapImage from '@/assets/generated/city-map.webp';
 import { LiveClock } from '@/components/LiveClock';
 
 export function AuthShell({ children }: {children: ReactNode;}) {

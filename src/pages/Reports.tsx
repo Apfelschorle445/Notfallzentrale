@@ -28,7 +28,7 @@ export default function Reports() {
   const stats = useMemo(() => {
     const closed = incidents.filter((i) => i.closed_at);
     const avg = closed.length ?
-    closed.reduce((s, i) => s + (new Date(i.closed_at!).getTime() - new Date(i.created_at).getTime()) / 1000, 0) / closed.length :
+    closed.reduce((s, i) => s + (new Date(i.closed_at!).getTime() - new Date(i.created_at ?? 0).getTime()) / 1000, 0) / closed.length :
     0;
     return {
       total: incidents.length,
@@ -138,7 +138,7 @@ export default function Reports() {
                 k: 'Dauer',
                 v:
                 <span data-ev-id="ev_c1cbd55787" className="font-mono text-sm">
-												{incident.closed_at ? formatDuration((new Date(incident.closed_at).getTime() - new Date(incident.created_at).getTime()) / 1000) : 'läuft'}
+												{incident.closed_at ? formatDuration((new Date(incident.closed_at).getTime() - new Date(incident.created_at ?? 0).getTime()) / 1000) : 'läuft'}
 											</span>
 
               },

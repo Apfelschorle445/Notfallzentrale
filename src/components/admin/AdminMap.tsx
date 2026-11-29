@@ -10,7 +10,7 @@ import { Badge, Button, Card, CardHeader, Field, Input, Select } from '@/compone
 
 type Mode = 'orte' | 'netz';
 
-export function AdminMap() {
+export function AdminMap({ locationsOnly = false }: { locationsOnly?: boolean }) {
   const { locations, nodes, edges } = useData();
   const { toast } = useToast();
   const [mode, setMode] = useState<Mode>('orte');
@@ -115,6 +115,7 @@ export function AdminMap() {
   return (
     <div data-ev-id="ev_7e5352ef1e" className="grid gap-5 xl:grid-cols-[1fr_360px]">
 			<div data-ev-id="ev_f09a07bff9" className="flex flex-col gap-3">
+				{!locationsOnly &&
 				<div data-ev-id="ev_dd320b566a" className="flex flex-wrap items-center gap-2">
 					{(
           [
@@ -140,6 +141,7 @@ export function AdminMap() {
 						{nodes.length} Knoten · {edges.length} Verbindungen · {locations.length} Orte
 					</span>
 				</div>
+				}
 				<MapView
           onMapClick={onMapClick}
           pendingPoint={mode === 'orte' ? point : null}

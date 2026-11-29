@@ -72,7 +72,7 @@ export function IncidentDetail({ incident, onClose }: {incident: Incident;onClos
 				<div data-ev-id="ev_54b6171adb" className="flex items-center gap-1.5 text-muted-foreground">
 					<Clock className="size-3.5 shrink-0" />
 					<span data-ev-id="ev_cd9e7caa8d" className="text-foreground">
-						{formatTime(incident.created_at)} · {formatDuration(((incident.closed_at ? new Date(incident.closed_at).getTime() : now) - new Date(incident.created_at).getTime()) / 1000)}
+						{formatTime(incident.created_at)} · {formatDuration(((incident.closed_at ? new Date(incident.closed_at).getTime() : now) - new Date(incident.created_at ?? 0).getTime()) / 1000)}
 					</span>
 				</div>
 				{incident.caller &&
