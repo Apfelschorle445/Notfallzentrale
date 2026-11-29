@@ -47,6 +47,9 @@ function translateAuthError(msg: string) {
 	if (msg.includes('Email not confirmed')) return 'Konto ist noch nicht bestätigt.';
 	if (msg.includes('User already registered')) return 'Dieser Roblox-Name ist bereits registriert.';
 	if (msg.includes('Password should be')) return 'Das Passwort muss mindestens 6 Zeichen lang sein.';
+	if (msg.toLowerCase().includes('email rate limit') || msg.toLowerCase().includes('rate limit')) {
+		return 'Zu viele Registrierungsversuche. Bitte warte kurz und versuche es erneut.';
+	}
 	return msg;
 }
 
@@ -129,28 +132,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 		const clean = normalizeRobloxName(input.robloxName);
 		if (clean.length < 3) return { success: false, error: 'Der Roblox-Name muss mindestens 3 Zeichen haben.' };
 
-		const { data, error } = await supabase.auth.signUp({
-			email: robloxToEmail(input.robloxName),
-			password: input.password,
-			options: {
-				data: {
-					roblox_name: input.robloxName.trim(),
-					discord_name: input.discordName.trim(),
-					rank_id: input.rankId || '',
-					category: input.category,
-				},
+		const res = await supabase.functions.invoke('register-account', {
+			body: {
+				robloxName: input.robloxName,
+				discordName: input.discordName,
+				password: input.password,
+				rankId: input.rankId,
+				category: input.category,
 			},
 		});
-		if (error) return { success: false, error: translateAuthError(error.message) };
-		if (!data.user) return { success: false, error: 'Registrierung fehlgeschlagen' };
-		if (data.user.identities && data.user.identities.length === 0) {
-			return { success: false, error: 'Dieser Roblox-Name ist bereits registriert.' };
+		if (res.error) {
+			const msg = await readFunctionError(res.error, 'Konto konnte nicht angelegt werden.');
+			return { success: false, error: translateAuthError(msg) };
 		}
-		if (data.session) {
-			setUser(data.user);
-			await loadProfile(data.user.id);
-		}
-		return { success: true, needsConfirmation: !data.session };
+
+		const login = await supabase.auth.signInWithPassword({
+			email: robloxToEmail(input.robloxName),
+			password: input.password,
+		});
+		if (login.error) return { success: false, error: translateAuthError(login.error.message) };
+		if (!login.data.user) return { success: false, error: 'Registrierung fehlgeschlagen' };
+
+		setUser(login.data.user);
+		await loadProfile(login.data.user.id);
+		return { success: true };
 	}, [loadProfile]);
 
 	const signOut = useCallback(async () => {
